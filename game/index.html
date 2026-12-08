@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tidewater Derby — six-a-side football</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0b0f19;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* The canvas keeps its 1280x800 drawing size and is scaled to fit
+         the window with letterboxing, never stretched. */
+      #game {
+        display: block;
+        width: min(100vw, calc(100vh * 1.6));
+        height: min(100vh, calc(100vw / 1.6));
+        image-rendering: auto;
+        cursor: crosshair;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Tidewater Derby: a six-a-side football match. The whole game is
+         plain static files — canvas art and WebAudio sound, no libraries,
+         no network requests. -->
+    <canvas id="game" width="1280" height="800" aria-label="Tidewater Derby football match"></canvas>
+    <noscript>Tidewater Derby needs JavaScript to play.</noscript>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
